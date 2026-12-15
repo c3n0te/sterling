@@ -1,16 +1,9 @@
-use gpui_kit::component::chart::LineChart;
+use crate::models::models::{MAX_TELEMETRY_POINTS, Telemetry};
+use gpui_kit::component::chart::AreaChart;
 use gpui_kit::*;
 use std::collections::VecDeque;
 use std::time::Duration;
 use sysinfo::{CpuRefreshKind, RefreshKind, System};
-
-const MAX_TELEMETRY_POINTS: usize = 60;
-
-#[derive(Clone)]
-struct Telemetry {
-    timestamp: String,
-    value: f32,
-}
 
 pub struct CpuView {
     history: VecDeque<Telemetry>,
@@ -20,13 +13,7 @@ pub struct CpuView {
 
 impl CpuView {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let mut history = VecDeque::with_capacity(MAX_TELEMETRY_POINTS);
-        for i in 0..MAX_TELEMETRY_POINTS {
-            history.push_back(Telemetry {
-                timestamp: format!("{i}s"),
-                value: 0.0,
-            });
-        }
+        let history = VecDeque::with_capacity(MAX_TELEMETRY_POINTS);
 
         let _cpu_poller = cx.spawn(async move |this, cx| {
             loop {
@@ -80,7 +67,7 @@ impl Render for CpuView {
             .justify_center()
             .size_full()
             .child(
-                LineChart::new(data)
+                AreaChart::new(data)
                     .x(|d: &Telemetry| d.timestamp.clone())
                     .y(|d| d.value)
                     .linear()

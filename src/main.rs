@@ -1,6 +1,7 @@
 use crate::views::home::SterlingApp;
 use gpui_kit::component::{Theme, ThemeMode};
 use gpui_kit::*;
+mod models;
 mod views;
 
 fn main() {

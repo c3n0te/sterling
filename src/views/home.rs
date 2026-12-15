@@ -1,4 +1,5 @@
 use crate::views::cpu::CpuView;
+use crate::views::gpu::GpuView;
 use gpui_kit::component::sidebar::{
     Sidebar, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarToggleButton,
 };
@@ -18,6 +19,7 @@ enum ActiveView {
 
 pub struct SterlingApp {
     cpu: Entity<CpuView>,
+    gpu: Entity<GpuView>,
     active_view: ActiveView,
     sidebar_collapsed: bool,
 }
@@ -25,8 +27,11 @@ pub struct SterlingApp {
 impl SterlingApp {
     pub fn new(cx: &mut Context<Self>) -> Self {
         let cpu_view = cx.new(CpuView::new);
+        let gpu_view = cx.new(GpuView::new);
+
         Self {
             cpu: cpu_view,
+            gpu: gpu_view,
             active_view: ActiveView::Overview,
             sidebar_collapsed: true,
         }
@@ -125,7 +130,7 @@ impl SterlingApp {
             ActiveView::Memory => ("Memory", div().into_any()),
             ActiveView::Network => ("Network", div().into_any()),
             ActiveView::Disk => ("Disk", div().into_any()),
-            ActiveView::Gpu => ("GPU", div().into_any()),
+            ActiveView::Gpu => ("GPU", self.gpu.clone().into_any_element()),
         };
 
         v_flex()
