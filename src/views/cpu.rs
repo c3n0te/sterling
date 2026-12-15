@@ -59,7 +59,7 @@ impl CpuView {
 
 impl Render for CpuView {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        let data = self.history.iter().cloned().collect::<Vec<_>>();
+        let data = self.history.clone();
 
         div()
             .flex()
